@@ -193,6 +193,24 @@ footer p{margin:0;color:var(--muted)}
 .fc-price{font:700 30px/1.1 var(--serif);white-space:nowrap}
 .fc-buy .btn{text-align:center}
 @media(max-width:900px){.course.featured{grid-template-columns:1fr;gap:18px}.fc-buy{min-width:0}}
+
+.art .meta{display:flex;flex-direction:column;gap:4px}
+.art-date{font-size:14px;color:var(--muted)}
+.art-dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}
+.art-dl .btn{padding:9px 16px;font-size:14px}
+.art-src{font-size:14px;color:var(--acc);text-decoration:none}
+.art-src:hover{text-decoration:underline}
+
+.period{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 14px}
+.period-l{font:500 15px var(--sans);color:var(--muted);margin-right:2px}
+.period select{font:500 15px var(--sans);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.period-reset,.more-btn{font:500 15px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--acc);cursor:pointer}
+.period-reset:hover,.more-btn:hover{border-color:var(--acc)}
+.period-reset[hidden],.more-btn[hidden],.art-empty[hidden]{display:none}
+.more-btn{margin-top:18px}
+.art-count{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.art-empty{margin:18px 0;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -258,16 +276,27 @@ footer p{margin:0;color:var(--muted)}
 <h2>Экспертные мнения и статьи</h2>
 <p class="sub">Авторские материалы и комментарии коллег по рынку.</p>
 <div class="filters" role="group" aria-label="Фильтр материалов">
-<button type="button" data-f="all" aria-pressed="true">Все</button>
+<button type="button" data-f="recent" aria-pressed="true">Последние</button>
+<button type="button" data-f="all" aria-pressed="false">Все статьи</button>
 <button type="button" data-f="my" aria-pressed="false">Мои</button>
 <button type="button" data-f="other" aria-pressed="false">Коллеги</button></div>
+<div class="period" role="group" aria-label="Выбор за период">
+<span class="period-l">За период:</span>
+<label class="sr-only" for="p-month">Месяц</label><select id="p-month"><option value="">Любой месяц</option></select>
+<label class="sr-only" for="p-year">Год</label><select id="p-year"><option value="">Любой год</option></select>
+<button type="button" class="period-reset" hidden>Сбросить</button></div>
+<p class="art-count" id="art-count" aria-live="polite"></p>
 <div id="list">
-<article class="art my"><span class="tag">Автор: Оксана Маслова</span><div class="tx"><h3><a class="art-link" href="article-neiroset-prava.html" aria-describedby="peek-1">Кому принадлежат права на результат работы нейросети</a></h3><p>Разбор подходов к авторству и правам на сгенерированный контент.</p><div class="peek" id="peek-1" role="tooltip"><b>Из статьи</b>Здесь появятся первые строки статьи. Текст будет добавлен позже, и этот фрагмент заменится на начало материала.<i>Читать полностью →</i></div></div></article>
-<article class="art my"><span class="tag">Автор: Оксана Маслова</span><div><h3>Как внедрить политику использования ИИ в компании</h3><p>Из чего состоит документ и кто должен участвовать в его подготовке.</p></div></article>
-<article class="art my"><span class="tag">Автор: Оксана Маслова</span><div><h3>Что проверить юристу до запуска ИИ-функции в продукте</h3><p>Чек-лист по данным, лицензиям и ответственности.</p></div></article>
-<article class="art other"><span class="tag">Мнение коллеги</span><div><h3>Ответственность за ошибки ИИ-систем</h3><p>Позиция коллеги по рынку; название и автор будут добавлены.</p></div></article>
-<article class="art other"><span class="tag">Мнение коллеги</span><div><h3>Передача данных в облачные модели: комплаенс-риски</h3><p>Позиция коллеги по рынку; название и автор будут добавлены.</p></div></article>
-</div></div></section>
+<article data-date="2026-11-19" class="art my"><div class="meta"><span class="tag">Автор: Оксана Маслова</span><time class="art-date" datetime="2026-11-19">19.11.2026</time></div><div><h3>ИИ и трудовые отношения: два потока риска</h3><p>Выступление на вебинаре hh Privacy &amp; HR Club «Искусственный интеллект в HR: возможности, риски и ответственность». Что уже решают суды и что делать HR-директору.</p><div class="art-dl"><a class="btn alt" href="Maslova_AI_i_trudovye_otnosheniya.pdf" download="Маслова_ИИ_и_трудовые_отношения.pdf">Скачать материалы (PDF)</a><a class="art-src" href="https://expert.hh.ru/webinar/15774579076" target="_blank" rel="noopener noreferrer">Страница вебинара ↗</a></div></div></article>
+<article data-date="2026-11-05" class="art my"><div class="meta"><span class="tag">Автор: Оксана Маслова</span><time class="art-date" datetime="2026-11-05">05.11.2026</time></div><div class="tx"><h3><a class="art-link" href="article-neiroset-prava.html" aria-describedby="peek-1">Кому принадлежат права на результат работы нейросети</a></h3><p>Разбор подходов к авторству и правам на сгенерированный контент.</p><div class="peek" id="peek-1" role="tooltip"><b>Из статьи</b>Здесь появятся первые строки статьи. Текст будет добавлен позже, и этот фрагмент заменится на начало материала.<i>Читать полностью →</i></div></div></article>
+<article data-date="2026-10-14" class="art my"><div class="meta"><span class="tag">Автор: Оксана Маслова</span><time class="art-date" datetime="2026-10-14">14.10.2026</time></div><div><h3>Как внедрить политику использования ИИ в компании</h3><p>Из чего состоит документ и кто должен участвовать в его подготовке.</p></div></article>
+<article data-date="2026-09-22" class="art my"><div class="meta"><span class="tag">Автор: Оксана Маслова</span><time class="art-date" datetime="2026-09-22">22.09.2026</time></div><div><h3>Что проверить юристу до запуска ИИ-функции в продукте</h3><p>Чек-лист по данным, лицензиям и ответственности.</p></div></article>
+<article data-date="2026-10-30" class="art other"><div class="meta"><span class="tag">Мнение коллеги</span><time class="art-date" datetime="2026-10-30">30.10.2026</time></div><div><h3>Ответственность за ошибки ИИ-систем</h3><p>Позиция коллеги по рынку; название и автор будут добавлены.</p></div></article>
+<article data-date="2026-09-10" class="art other"><div class="meta"><span class="tag">Мнение коллеги</span><time class="art-date" datetime="2026-09-10">10.09.2026</time></div><div><h3>Передача данных в облачные модели: комплаенс-риски</h3><p>Позиция коллеги по рынку; название и автор будут добавлены.</p></div></article>
+</div>
+<p class="art-empty" id="art-empty" hidden>За выбранный период статей нет.</p>
+<button type="button" class="more-btn" id="art-more" hidden></button>
+</div></section>
 
 
 <section id="telegram-publications"><div class="wrap">
@@ -313,12 +342,47 @@ footer p{margin:0;color:var(--muted)}
 
 <script>
 (function(){
-var b=document.querySelectorAll('.filters button'),a=document.querySelectorAll('#list .art');
-b.forEach(function(x){x.addEventListener('click',function(){
-var f=x.getAttribute('data-f');
-b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});
-a.forEach(function(e){e.hidden=!(f==='all'||e.classList.contains(f))});
-})});
+var list=document.getElementById('list'),arts=[].slice.call(list.querySelectorAll('.art'));
+arts.sort(function(x,y){return y.getAttribute('data-date')<x.getAttribute('data-date')?-1:1});
+arts.forEach(function(e){list.appendChild(e)});
+var btns=[].slice.call(document.querySelectorAll('.filters button')),
+ mSel=document.getElementById('p-month'),ySel=document.getElementById('p-year'),
+ reset=document.querySelector('.period-reset'),cnt=document.getElementById('art-count'),
+ empty=document.getElementById('art-empty'),more=document.getElementById('art-more');
+var MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+MONTHS.forEach(function(n,i){var o=document.createElement('option');o.value=String(i+1);o.textContent=n;mSel.appendChild(o)});
+var years=[];arts.forEach(function(e){var y=e.getAttribute('data-date').slice(0,4);if(years.indexOf(y)<0)years.push(y)});
+years.sort().reverse().forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent=y;ySel.appendChild(o)});
+var mode='recent';
+function pluralS(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'статья':(a>=2&&a<=4&&(b<10||b>=20))?'статьи':'статей'}
+function render(){
+ var m=mSel.value,y=ySel.value,period=!!(m||y);
+ var effective=(mode==='recent'&&period)?'all':mode;
+ var nMy=0,nOt=0,shown=0;
+ arts.forEach(function(e){
+  var d=e.getAttribute('data-date'),mine=e.classList.contains('my'),ok;
+  if(effective==='my')ok=mine;else if(effective==='other')ok=!mine;else ok=true;
+  if(ok&&effective==='recent'){
+   if(mine){ok=nMy<2;nMy++}else{ok=nOt<1;nOt++}
+  }
+  if(ok&&y&&d.slice(0,4)!==y)ok=false;
+  if(ok&&m&&parseInt(d.slice(5,7),10)!==parseInt(m,10))ok=false;
+  e.hidden=!ok;if(ok)shown++;
+ });
+ btns.forEach(function(b){b.setAttribute('aria-pressed',(b.getAttribute('data-f')===effective&&!(mode==='recent'&&period))?'true':'false')});
+ reset.hidden=!period;
+ empty.hidden=shown>0;
+ var total=arts.length;
+ cnt.textContent=effective==='recent'?'Показаны последние материалы: две мои статьи и одна статья коллег.':('Найдено: '+shown+' '+pluralS(shown)+(shown!==total?' из '+total:''));
+ if(effective==='recent'&&total>shown){more.hidden=false;more.textContent='Показать все статьи ('+total+')'}
+ else if(!period&&effective!=='recent'){more.hidden=false;more.textContent='Свернуть до последних'}
+ else more.hidden=true;
+}
+btns.forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-f');mSel.value='';ySel.value='';render()})});
+mSel.addEventListener('change',render);ySel.addEventListener('change',render);
+reset.addEventListener('click',function(){mSel.value='';ySel.value='';render()});
+more.addEventListener('click',function(){mode=(mode==='recent')?'all':'recent';mSel.value='';ySel.value='';render()});
+render();
 })();
 </script>
 
